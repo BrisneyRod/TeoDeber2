@@ -27,7 +27,7 @@ La demo calcula la ruta `R -> B -> A -> P -> E -> D` de costo 11, una reserva FE
 
 ## JFLAP
 
-Abre los `.jff` desde la carpeta `automatas/`. Las entradas de prueba están en `evidencias/jflap/*_inputs.txt`; la guía explica resultados esperados y capturas requeridas. Las imágenes de las capturas deben guardarse en esa misma carpeta antes de enviar el paquete final.
+Abre los `.jff` desde la carpeta `automatas/`. Las entradas de prueba están en `evidencias/jflap/*_inputs.txt`; la guía explica resultados esperados. Las capturas de las tablas de JFLAP están en `evidencias/jflap/capturas/`.
 
 ## Versionado
 

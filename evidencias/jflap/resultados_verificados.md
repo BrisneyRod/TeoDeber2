@@ -10,5 +10,5 @@ Las secuencias de prueba están en los archivos `*_inputs.txt` de esta carpeta.
 | Reserva | `vrc`, `vx` | `c`, `vc` | JFLAP 7.1 Multiple Run, archivo actualizado |
 | Compra | `aetr`, `ax` | `xe`, `ar` | JFLAP 7.1 Multiple Run |
 
-Para cerrar la evidencia visual exigida, guarda en esta carpeta las tres capturas de las tablas JFLAP compartidas en la conversación.
+Las capturas originales de las tablas ejecutadas en JFLAP 7.1 están en `capturas/`: `pedido-multiple-run.png`, `reserva-multiple-run.png` y `compra-multiple-run.png`. Cada imagen muestra el diagrama y los cuatro resultados de Multiple Run.
 

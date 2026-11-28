@@ -31,7 +31,7 @@ La orden puede rechazarse en Borrador (`x`) o cancelarse tras aprobación, antes
 
 ## Capturas requeridas
 
-Una captura de Multiple Run por autómata puede mostrar las dos cadenas aceptadas y las dos rechazadas. Las capturas compartidas también muestran el diagrama. Nombres sugeridos: `pedido.png`, `reserva.png` y `compra.png`. No edites los mensajes de resultado; cada imagen debe mostrar JFLAP, las cadenas y sus resultados.
+Una captura de Multiple Run por autómata muestra las dos cadenas aceptadas y las dos rechazadas. Las capturas guardadas también muestran el diagrama. Se encuentran en `evidencias/jflap/capturas/`: `pedido-multiple-run.png`, `reserva-multiple-run.png` y `compra-multiple-run.png`.
 
-En la carpeta final, entrega tres capturas como mínimo, una tabla Multiple Run por autómata. Los diagramas editables `.jff` y SVG ya están en `automatas/`.
+Las tres capturas requeridas ya están incluidas: una tabla Multiple Run por autómata. Los diagramas editables `.jff` y SVG están en `automatas/`.
 
