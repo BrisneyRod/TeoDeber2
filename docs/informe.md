@@ -2,17 +2,17 @@
 
 ## Alcance y supuestos
 
-Se modelan tres procesos como autómatas finitos deterministas, una planta como grafo no dirigido con pesos no negativos y dos reglas de inventario. El estado pozo representa cualquier evento que viola el flujo. El grafo de demostración usa `R` como origen y `D` como destino; la ruta AMR busca distancia mínima.
+Se modelan tres procesos como autómatas finitos deterministas con función de transición parcial: un evento sin transición definida rechaza la cadena. La planta se representa como grafo no dirigido con pesos no negativos y se analizan dos reglas de inventario. El grafo de demostración usa `R` como origen y `D` como destino; la ruta AMR busca distancia mínima.
 
 ## Autómatas
 
 Cada modelo se expresa como `M=(Q,Σ,q0,F,δ)`. Los eventos y archivos JFLAP están en `automatas/`.
 
-**Pedido.** `Q={Borrador,Confirmado,Reservado,Preparación,Empacado,Despachado,Entregado,Cancelado,X}`, `q0=Borrador`, `F={Entregado,Cancelado}`. Las transiciones válidas son `c,r,p,e,d,t` en ese orden y `x` desde Confirmado hacia Cancelado. Ejemplos válidos: `c r p e d t` (entrega) y `c x` (cancelación temprana). Inválidos: `d` desde Borrador y `c r d` desde Reservado; ambos caen en `X`.
+**Pedido.** `Q={Borrador,Confirmado,Reservado,Preparación,Empacado,Despachado,Entregado,Cancelado}`, `Σ={c,r,p,e,d,t,x}`, `q0=Borrador`, `F={Entregado,Cancelado}`. La función `δ` contiene `Borrador-c→Confirmado`, `Confirmado-r→Reservado`, `Confirmado-x→Cancelado`, `Reservado-p→Preparación`, `Preparación-e→Empacado`, `Empacado-d→Despachado`, `Despachado-t→Entregado`. Ejemplos válidos: `crpedt` y `cx`; inválidos: `d` y `crd`.
 
-**Reserva.** `Q={Solicitada,Validada,Reservada,Consumida,Rechazada,X}`, `q0=Solicitada`, `F={Consumida,Rechazada}`. Válidos: `v r c` y `v x`. Inválidos: `c` y `v c`; no se consume ni se salta la validación/reserva.
+**Reserva.** `Q={Solicitada,Validada,Reservada,Consumida,Rechazada}`, `Σ={v,r,c,x}`, `q0=Solicitada`, `F={Consumida,Rechazada}`. `δ` contiene `Solicitada-v→Validada`, `Solicitada-x→Rechazada`, `Validada-r→Reservada`, `Validada-x→Rechazada`, `Reservada-c→Consumida`. Válidos: `vrc` y `vx`; inválidos: `c` y `vc`.
 
-**Orden de compra.** `Q={Borrador,Aprobada,Emitida,En tránsito,Recibida,Rechazada,X}`, `q0=Borrador`, `F={Recibida,Rechazada}`. Válidos: `a e t r` y `a x`. Inválidos: `x e` y `a r`; una compra rechazada es final y no puede enviarse.
+**Orden de compra.** `Q={Borrador,Aprobada,Emitida,En tránsito,Recibida,Rechazada}`, `Σ={a,e,t,r,x}`, `q0=Borrador`, `F={Recibida,Rechazada}`. `δ` contiene `Borrador-a→Aprobada`, `Borrador-x→Rechazada`, `Aprobada-x→Rechazada`, `Aprobada-e→Emitida`, `Emitida-t→En tránsito`, `En tránsito-r→Recibida`. Válidos: `aetr` y `ax`; inválidos: `xe` y `ar`.
 
 En JFLAP, cada secuencia anterior se prueba como una cadena de símbolos documentada en `automatas/README.md`; se conserva el resultado aceptada/rechazada como evidencia de transición.
 

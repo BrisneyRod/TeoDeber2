@@ -31,7 +31,7 @@ La orden puede rechazarse en Borrador (`x`) o cancelarse tras aprobación, antes
 
 ## Capturas requeridas
 
-Guarda al menos cuatro capturas por autómata: dos aceptadas y dos rechazadas. Nombre sugerido: `pedido-crpedt.png`, `pedido-d-rechazada.png`, etc. Incluye además una captura del diagrama completo por archivo. No edites los mensajes de resultado; la captura debe mostrar JFLAP y la cadena probada.
+Una captura de Multiple Run por autómata puede mostrar las dos cadenas aceptadas y las dos rechazadas. Las capturas compartidas también muestran el diagrama. Nombres sugeridos: `pedido.png`, `reserva.png` y `compra.png`. No edites los mensajes de resultado; cada imagen debe mostrar JFLAP, las cadenas y sus resultados.
 
-En la carpeta final, entrega `evidencias/jflap/` con 15 capturas como mínimo: tres diagramas, cuatro cadenas del pedido, cuatro de reserva y cuatro de compra.
+En la carpeta final, entrega tres capturas como mínimo, una tabla Multiple Run por autómata. Los diagramas editables `.jff` y SVG ya están en `automatas/`.
 
