@@ -1,0 +1,40 @@
+{
+  "route": {
+    "path": [
+      "R",
+      "B",
+      "A",
+      "P",
+      "E",
+      "D"
+    ],
+    "distance": 11
+  },
+  "fefo": {
+    "plan": [
+      {
+        "code": "L-01",
+        "take": 10,
+        "expiry": "2027-02-01"
+      },
+      {
+        "code": "L-02",
+        "take": 5,
+        "expiry": "2027-02-01"
+      }
+    ],
+    "remaining": 0,
+    "status": "complete"
+  },
+  "reorder": [
+    {
+      "sku": "SKU-A",
+      "position": 23,
+      "suggestion": 27
+    }
+  ],
+  "vertex_cover": {
+    "valid": true,
+    "invalid": false
+  }
+}
