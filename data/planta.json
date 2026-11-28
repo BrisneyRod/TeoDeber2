@@ -1,0 +1,9 @@
+{
+  "directed": false,
+  "origin": "R",
+  "destination": "D",
+  "vertices": ["R", "B", "C", "A", "P", "E", "D"],
+  "edges": [["R", "B", 2], ["R", "C", 5], ["B", "A", 2], ["B", "C", 4], ["A", "P", 1], ["A", "E", 5], ["C", "P", 4], ["P", "E", 2], ["E", "D", 4]],
+  "shortest_path": ["R", "B", "A", "P", "E", "D"],
+  "cost": 11
+}
