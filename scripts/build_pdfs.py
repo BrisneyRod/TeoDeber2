@@ -33,7 +33,22 @@ def build_report():
               p("4. Inventario", "H"), p("FEFO filtra lotes vencidos o vacios, ordena por vencimiento y desempata por codigo. La reserva de 15 unidades usa L-01 antes de L-02. La reposicion calcula posicion = disponible + en orden - reservado; con 18, 10, 5, minimo 30 y objetivo 50, posicion=23 y sugerencia=27. FEFO cuesta O(L log L), reposicion O(P)."),
               p("5. Complejidad", "H"), p("P1 BFS, P2 Dijkstra y P3 Edmonds-Karp son polinomicos. N1 isomorfismo, N2 divisor acotado, N3 logaritmo discreto acotado y N4 automorfismo se presentan como problemas en NP mediante certificados verificables, sin afirmar NP-completitud. C1 3-SAT, C2 TSP decision y C3 Vertex Cover son NP-completos con reducciones conocidas."),
               p("6. Decidibilidad y parada", "H"), p("Una instancia finita puede ser decidible aunque su enumeracion sea factorial o exponencial: hay un conjunto finito de candidatos y la busqueda termina. Esto es distinto del problema de la parada para programas arbitrarios, para el que no existe un decisor general."),
-              p("7. Reproducibilidad", "H"), p("Ejecutar python -m unittest discover -s tests -v y python scripts/run_demo.py. La suite pasa 9 pruebas e incluye casos normales, de frontera, inalcanzables, vencidos y certificados invalidos."), Spacer(1, 8), p("La tabla completa de casos, las fichas, el pseudocodigo y el registro de sprints forman parte del repositorio.")]
+              p("7. Reproducibilidad", "H"), p("Ejecutar python -m unittest discover -s tests -v y python scripts/run_demo.py. La suite ampliada cubre los diez casos con ejemplos normales, límites y entradas inválidas."),
+              PageBreak(), p("8. Fichas de los diez correos", "H")]
+    fichas = [
+        ("P1 Alcanzabilidad", "Entrada: grafo y s,t; salida Sí/No. BFS exacto decide alcanzabilidad. Termina al visitar vértices finitos. Tiempo O(V+E), espacio O(V)."),
+        ("P2 Ruta de menor tiempo", "Entrada: grafo ponderado no negativo y origen/destino; salida ruta mínima. Dijkstra exacto. Tiempo O((V+E) log V), espacio O(V+E)."),
+        ("P3 Flujo máximo", "Entrada: red capacitada, fuente/sumidero; salida valor máximo. Edmonds-Karp exacto, reducible a decisión flujo≥K. Tiempo O(VE²), espacio O(V+E)."),
+        ("N1 Isomorfismo", "Certificado: biyección de vértices. Verificador compara adyacencias en O(n²). Búsqueda ingenua exacta O(n! n²); solo NP demostrado aquí."),
+        ("N2 Factor acotado", "Certificado d con 2≤d≤B y d|N. División verifica en tiempo polinómico en bits. Búsqueda O(B·M(log N)); NP, sin afirmar NP-completitud."),
+        ("N3 Logaritmo discreto acotado", "Certificado x, 0≤x≤B; pow modular verifica en tiempo polinómico en bits. Búsqueda O(B log B M(log p)); decidible por cota finita."),
+        ("N4 Automorfismo", "Certificado permutación no identidad que preserva adyacencia; verificar O(n²). Búsqueda O(n! n²); solo pertenencia a NP."),
+        ("C1 3-SAT", "Certificado asignación, verificación O(n+m). NP-completo: SAT por Cook-Levin y transformación polinómica a 3-CNF. Búsqueda exacta peor caso O(2ⁿm)."),
+        ("C2 TSP decisión", "Certificado tour de costo≤L, verificar O(n). Hamiltonian Cycle se reduce asignando pesos 1/2 y límite n. Enumeración exacta O(n!n)."),
+        ("C3 Vertex Cover", "Certificado conjunto≤k que toca cada arista, verificar O(V+E). Clique se reduce vía complemento. Búsqueda O(2ⁿ(V+E)).")]
+    for head, body in fichas:
+        story.extend([p(head, "H"), p(body)])
+    story.extend([p("9. Evidencia de autómatas", "H"), p("Las secuencias y resultados esperados se listan en docs/evidencia-jflap.md. Adjuntar capturas auténticas de JFLAP en la carpeta evidencias/jflap antes de entregar.")])
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 def build_presentation():

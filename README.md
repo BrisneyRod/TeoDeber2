@@ -35,3 +35,7 @@ Cada `.jff` puede abrirse en JFLAP como un DFA. Los símbolos están documentado
 
 La entrega está organizada en tres sprints y debe cerrarse con la etiqueta `v1.0.0`.
 
+
+- `src/logistpulse/casos.py`: resolutores y verificadores de los diez correos.
+- `docs/evidencia-jflap.md`: secuencias esperadas y gu�a para capturas reales de JFLAP.
+
